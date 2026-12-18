@@ -1,0 +1,14 @@
+{
+  "name": "accountrust-booking-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "init-admin": "node server.mjs --init-only",
+    "verify-smtp": "node -e \"import('./mailer.mjs').then(m => m.verifySmtp())\""
+  },
+  "dependencies": {
+    "nodemailer": "^6.10.1"
+  }
+}

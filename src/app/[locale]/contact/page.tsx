@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { site } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 import { routing } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactActions } from "@/components/Actions";
 import { ButtonLink, Card, PageHero, Section, SectionTitle } from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -36,7 +37,7 @@ export default async function ContactPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")}>
-        <ButtonLink href={`tel:${site.phoneE164}`}>{c("callUs")}</ButtonLink>
+        <ContactActions location="contact_hero" />
         <ButtonLink href={`mailto:${site.email}`} variant="outline">
           {c("emailUs")}
         </ButtonLink>
@@ -45,8 +46,11 @@ export default async function ContactPage({ params }: Props) {
       <Section>
         <div className="grid gap-6 md:grid-cols-3">
           <Card title={c("phoneLabel")}>
-            <a href={`tel:${site.phoneE164}`} className="mt-3 text-lg font-bold text-slate hover:underline">
+            <a href={`tel:${site.phoneE164}`} data-track-location="contact_details" className="mt-3 block text-lg font-bold text-slate hover:underline">
               {site.phone}
+            </a>
+            <a href={whatsappHref(c("whatsappMessage"))} data-track-location="contact_details" className="mt-3 inline-block font-bold text-[#128C7E] hover:underline">
+              {c("whatsapp")}
             </a>
           </Card>
           <Card title={c("emailLabel")}>
@@ -70,15 +74,15 @@ export default async function ContactPage({ params }: Props) {
 
       <Section tone="mist">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl bg-white p-8 shadow-sm">
+          <div className="rounded-xl bg-white p-5 shadow-sm sm:p-8">
             <SectionTitle title={t("bookTitle")} intro={t("bookText")} />
             <div className="mt-8">
-              <ButtonLink href={site.bookingUrl} external>
-                {t("bookButton")}
+              <ButtonLink href={site.bookingPath} variant="light">
+                {c("bookConsultation")}
               </ButtonLink>
             </div>
           </div>
-          <div className="rounded-xl bg-white p-8 shadow-sm">
+          <div className="rounded-xl bg-white p-5 shadow-sm sm:p-8">
             <SectionTitle title={t("odooTitle")} intro={t("odooText")} />
             <div className="mt-8">
               <ButtonLink href={`mailto:${site.email}?subject=${odooSubject}`} variant="light">

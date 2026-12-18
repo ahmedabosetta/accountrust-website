@@ -1,5 +1,8 @@
 import { writeFileSync } from "node:fs";
 
+// GitHub Pages runs Jekyll unless this file is present, and Jekyll skips _next.
+writeFileSync("out/.nojekyll", "");
+
 // GitHub Pages serves this file at the site root. The app lives under /en and /fr.
 writeFileSync(
   "out/index.html",

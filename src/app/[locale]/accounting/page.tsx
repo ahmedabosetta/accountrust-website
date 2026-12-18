@@ -3,11 +3,14 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { accountingServices, taxFaqs } from "@/content/accounting";
-import { site } from "@/content/site";
+import { bookPathForAccountingId } from "@/content/booking";
+import { stockPhotos } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { alternates } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
-import { ButtonLink, FaqList, PageHero, Section, SectionTitle } from "@/components/ui";
+import { ContactActions, IntroCallActions } from "@/components/Actions";
+import { StockPhoto } from "@/components/StockPhoto";
+import { ButtonLink, FaqList, PageHero, Section, SectionTitle, TrustBlock } from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -32,16 +35,20 @@ export default async function AccountingPage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")}>
-        <ButtonLink href={site.bookingUrl} external>
-          {c("bookOnline")}
-        </ButtonLink>
-        <ButtonLink href="/contact" variant="outline">
-          {c("callUs")}
-        </ButtonLink>
+      <PageHero
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        intro={t("intro")}
+        note={t("heroServices")}
+      >
+        <IntroCallActions location="accounting_hero" />
       </PageHero>
+      <TrustBlock locale={locale} label={c("trustLabel")} />
 
       <Section id="services">
+        <div className="mb-10 max-w-3xl">
+          <StockPhoto photo={stockPhotos.accounting} sizes="(min-width: 1024px) 48rem, 100vw" className="aspect-[16/7]" />
+        </div>
         <SectionTitle title={t("pricesTitle")} intro={t("pricesNote")} />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {accountingServices.map((s) => (
@@ -52,7 +59,7 @@ export default async function AccountingPage({ params }: Props) {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <h2 className="text-2xl font-bold text-slate">{s.name[locale]}</h2>
                 <p className="whitespace-nowrap rounded-full bg-mist px-4 py-1 text-sm font-bold text-slate">
-                  {c("startingAt")}                   {s.price}
+                  {c("startingAt")} {s.price}
                   {" · "}
                   {s.unit[locale]}
                 </p>
@@ -64,7 +71,7 @@ export default async function AccountingPage({ params }: Props) {
                 ))}
               </ul>
               <div className="mt-auto pt-7">
-                <ButtonLink href={site.bookingUrl} external variant="light">
+                <ButtonLink href={bookPathForAccountingId(s.id)} variant="light">
                   {c("bookNow")}
                 </ButtonLink>
               </div>
@@ -85,9 +92,7 @@ export default async function AccountingPage({ params }: Props) {
           <h2 className="text-3xl font-bold md:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/90">{t("ctaText")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={site.bookingUrl} external>
-              {c("bookOnline")}
-            </ButtonLink>
+            <ContactActions location="accounting_cta" />
           </div>
         </div>
       </Section>

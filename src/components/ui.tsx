@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { CalendarCheck, Layers, MapPin, Receipt } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Faq } from "@/content/accounting";
+import { trustPoints, type TrustPoint } from "@/content/site";
 import type { Locale } from "@/content/types";
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -15,12 +17,14 @@ export function PageHero({
   eyebrow,
   title,
   intro,
+  note,
   image,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  note?: string;
   image?: string;
   children?: React.ReactNode;
 }) {
@@ -38,16 +42,42 @@ export function PageHero({
           />
         </>
       )}
-      <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-14 md:py-24">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-silver">
           {eyebrow}
         </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+        <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
           {title}
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-white/90">{intro}</p>
+        {note && <p className="mt-4 max-w-2xl text-base font-semibold text-silver">{note}</p>}
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
+    </section>
+  );
+}
+
+const trustIcons: Record<TrustPoint["id"], typeof MapPin> = {
+  since: CalendarCheck,
+  office: MapPin,
+  pricing: Receipt,
+  oneRoof: Layers,
+};
+
+export function TrustBlock({ locale, label }: { locale: Locale; label: string }) {
+  return (
+    <section aria-label={label} className="border-b border-slate/10 bg-white">
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-5 gap-y-3 px-5 py-5 lg:grid-cols-4">
+        {trustPoints.map((point) => {
+          const Icon = trustIcons[point.id];
+          return (
+            <li key={point.id} className="flex items-center gap-2.5 text-sm font-semibold text-slate">
+              <Icon className="h-5 w-5 shrink-0 text-odoo" aria-hidden />
+              {point.text[locale]}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
@@ -66,7 +96,7 @@ export function Section({
       id={id}
       className={tone === "mist" ? "bg-mist" : "bg-white"}
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">{children}</div>
+      <div className="mx-auto max-w-6xl px-5 py-12 md:py-20">{children}</div>
     </section>
   );
 }
@@ -80,7 +110,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="max-w-3xl">
-      <h2 className="text-3xl font-bold text-slate md:text-4xl">{title}</h2>
+      <h2 className="text-2xl font-bold leading-tight text-slate sm:text-3xl md:text-4xl">{title}</h2>
       {intro && <p className="mt-4 text-lg text-neutral-700">{intro}</p>}
     </div>
   );
@@ -98,7 +128,7 @@ export function Card({
   accent?: "slate" | "odoo";
 }) {
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate/15 bg-white p-6 shadow-sm">
+    <div className="flex flex-col rounded-xl border border-slate/15 bg-white p-6 shadow-sm">
       <span
         className={`mb-4 block h-1 w-12 rounded ${
           accent === "odoo" ? "bg-odoo" : "bg-slate"
@@ -116,22 +146,26 @@ export function ButtonLink({
   variant = "primary",
   children,
   external = false,
+  track,
 }: {
   href: string;
-  variant?: "primary" | "light" | "outline";
+  variant?: "primary" | "light" | "outline" | "outlineDark" | "whatsapp";
   children: React.ReactNode;
   external?: boolean;
+  track?: string;
 }) {
   const styles = {
     primary: "bg-white text-slate hover:bg-mist",
     light: "bg-slate text-white hover:bg-slate-dark",
     outline: "border-2 border-white text-white hover:bg-white hover:text-slate",
+    outlineDark: "border-2 border-slate text-slate hover:bg-slate hover:text-white",
+    whatsapp: "bg-[#128C7E] text-white hover:bg-[#0d6b61]",
   }[variant];
-  const className = `inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-bold transition ${styles}`;
+  const className = `inline-flex min-h-12 items-center justify-center rounded-md px-5 py-3 text-sm font-bold transition ${styles}`;
 
   if (external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) {
     return (
-      <a href={href} className={className}>
+      <a href={href} className={className} data-track-location={track}>
         {children}
       </a>
     );

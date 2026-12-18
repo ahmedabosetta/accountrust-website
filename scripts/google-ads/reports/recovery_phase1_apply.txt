@@ -1,0 +1,229 @@
+
+Mode: APPLY — customer 9092212786
+
+[  APPLIED] 1 Bidding | MAXIMIZE_CONVERSIONS -> Maximize Clicks, ceiling CA$8.00 
+[  APPLIED] 1 Bidding | Search Partners OFF, Display OFF, Google Search ON 
+[  APPLIED] 1 Bidding | Language English (1000) 
+[  APPLIED] 1 Bidding | Language French (1002) 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] accountant 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] accountant 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] small business accountant 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] small business accountant 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] accounting firm 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] accounting firm 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] accounting services 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] accounting services 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] accountant near me 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] accountant near me 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] year end accounting 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] year end accounting 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [PHRASE] corporate accountant 
+[  APPLIED] 2 Keywords | Local Accounting Edmonton: [EXACT] corporate accountant 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] bookkeeping services 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] bookkeeping services 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] bookkeeper 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] bookkeeper 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] small business bookkeeping 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] small business bookkeeping 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] corporate tax accountant 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] corporate tax accountant 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] t2 corporate tax return 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] t2 corporate tax return 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] corporate tax return 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] corporate tax return 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] payroll services 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] payroll services 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] gst return filing 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] gst return filing 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [PHRASE] tax accountant 
+[  APPLIED] 2 Keywords | Local Tax Bookkeeping Edmonton: [EXACT] tax accountant 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [PHRASE] odoo implementation 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [EXACT] odoo implementation 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [PHRASE] odoo consultant 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [EXACT] odoo consultant 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [PHRASE] odoo accounting 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [EXACT] odoo accounting 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [PHRASE] odoo erp 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [EXACT] odoo erp 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [PHRASE] odoo implementation services 
+[  APPLIED] 2 Keywords | Odoo Edmonton Alberta: [EXACT] odoo implementation services 
+[  APPLIED] 3 Negatives | "h&r block" (phrase) 
+[  APPLIED] 3 Negatives | "h and r block" (phrase) 
+[  APPLIED] 3 Negatives | "hr block" (phrase) 
+[  APPLIED] 3 Negatives | "liberty tax" (phrase) 
+[  APPLIED] 3 Negatives | "turbotax" (phrase) 
+[  APPLIED] 3 Negatives | "wealthsimple tax" (phrase) 
+[  APPLIED] 3 Negatives | "simpletax" (phrase) 
+[  APPLIED] 3 Negatives | "ufile" (phrase) 
+[  APPLIED] 3 Negatives | "software" (phrase) 
+[  APPLIED] 3 Negatives | "app" (phrase) 
+[  APPLIED] 3 Negatives | "login" (phrase) (only non-phrase version existed) 
+[  APPLIED] 3 Negatives | "sign in" (phrase) 
+[  SKIPPED] 3 Negatives | "download" (phrase) — already exists
+[  APPLIED] 3 Negatives | "free software" (phrase) 
+[  SKIPPED] 3 Negatives | "jobs" (phrase) — already exists
+[  APPLIED] 3 Negatives | "job" (phrase) (only non-phrase version existed) 
+[  SKIPPED] 3 Negatives | "career" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "salary" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "hiring" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "course" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "certification" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "degree" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "template" (phrase) — already exists
+[  APPLIED] 3 Negatives | "excel" (phrase) 
+[  SKIPPED] 3 Negatives | "diy" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "how to" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "reddit" (phrase) — already exists
+[  SKIPPED] 3 Negatives | "wiki" (phrase) — already exists
+[  APPLIED] 3 Negatives | "government of canada" (phrase) 
+[  APPLIED] 3 Negatives | "cra login" (phrase) 
+[  APPLIED] 3 Negatives | "my account" (phrase) 
+[  APPLIED] 4 RSAs | Local Accounting Edmonton ad 834841855411 (updated in place) — headline 'Phone Us Today' -> 'Free 15-Min Intro Call'; description 'Ready to talk? Call now or book a consultation on our site.' -> intro-call line; final_urls ['https://www.accountrustsvcs.com/en/', 'https://www.accountrustsvcs.com/en/accounting/', 'https://www.accountrustsvcs.com/en/contact/', 
+'https://www.accountrustsvcs.com/en/book/'] -> [https://www.accountrustsvcs.com/en/accounting/]
+[  APPLIED] 4 RSAs | Local Tax Bookkeeping Edmonton ad 834926046935 (updated in place) — headline 'Call Our Edmonton Team' -> 'Free 15-Min Intro Call'; description 'Need tax help fast? Call AccounTrust or book a consultation online.' -> intro-call line; final_urls ['https://www.accountrustsvcs.com/en/', 'https://www.accountrustsvcs.com/en/accounting/', 
+'https://www.accountrustsvcs.com/en/contact/', 'https://www.accountrustsvcs.com/en/book/'] -> [https://www.accountrustsvcs.com/en/accounting/]
+[  APPLIED] 4 RSAs | Odoo Edmonton Alberta ad 834789715431 (updated in place) — headline 'Call AccounTrust' -> 'Free 15-Min Intro Call'; description 'Ready to implement Odoo? Talk to AccounTrust Services in Edmonton.' -> intro-call line; final_urls ['https://www.accountrustsvcs.com/en/', 'https://www.accountrustsvcs.com/en/odoo/', 'https://www.accountrustsvcs.com/en/contact/', 
+'https://www.accountrustsvcs.com/en/book/'] -> [https://www.accountrustsvcs.com/en/odoo/]
+[  APPLIED] 5 Assets | Callout 'Free 15-Min Intro Call' 
+[  APPLIED] 5 Assets | Callout 'Fixed Monthly Pricing' 
+[  APPLIED] 5 Assets | Callout 'Edmonton-Based Team' 
+[  APPLIED] 5 Assets | Callout 'Year-End & T2 Filing' 
+[  APPLIED] 5 Assets | Callout 'Odoo Setup by Accountants' 
+[  APPLIED] 5 Assets | Callout 'Payroll & GST Filing' 
+[  APPLIED] 5 Assets | Snippet Services: Bookkeeping, Corporate Tax (T2), Personal Tax (T1), Payroll, GST/HST Filing, Odoo ERP 
+[   FAILED] 6 Calls | Conversion action 179 'Calls from ads' (60s, primary, one, CA$60) — mutate_error=RESOURCE_NOT_FOUND: Resource was not found.
+[  APPLIED] 5 Assets | Call asset 7806526097 -> account-level (customer call setting -> 179) 
+[  APPLIED] 6 Calls | Customer goal PHONE_CALL_LEAD/CALL_FROM_ADS biddable=true 
+[  APPLIED] 6 Calls | Search campaign goal PHONE_CALL_LEAD biddable=true 
+[   FAILED] 6 Calls | Custom goal 6460534630 += 179 — custom_conversion_goal_error=INVALID_CONVERSION_ACTION: Cannot find a conversion action with the specified id.
+[  APPLIED] 7 PMax/Budget | PMax 24628595429 ENABLED -> PAUSED 
+[  APPLIED] 7 PMax/Budget | Search budget 16175319275 CA$28.00 -> CA$40.00/day 
+
+================ SUMMARY ================
+Step           Status     Item / detail
+1 Bidding      APPLIED    MAXIMIZE_CONVERSIONS -> Maximize Clicks, ceiling CA$8.00
+1 Bidding      APPLIED    Search Partners OFF, Display OFF, Google Search ON
+1 Bidding      APPLIED    Language English (1000)
+1 Bidding      APPLIED    Language French (1002)
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] accountant
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] accountant
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] small business accountant
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] small business accountant
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] accounting firm
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] accounting firm
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] accounting services
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] accounting services
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] accountant near me
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] accountant near me
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] year end accounting
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] year end accounting
+2 Keywords     APPLIED    Local Accounting Edmonton: [PHRASE] corporate accountant
+2 Keywords     APPLIED    Local Accounting Edmonton: [EXACT] corporate accountant
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] bookkeeping services
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] bookkeeping services
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] bookkeeper
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] bookkeeper
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] small business bookkeeping
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] small business bookkeeping
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] corporate tax accountant
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] corporate tax accountant
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] t2 corporate tax return
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] t2 corporate tax return
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] corporate tax return
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] corporate tax return
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] payroll services
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] payroll services
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] gst return filing
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] gst return filing
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [PHRASE] tax accountant
+2 Keywords     APPLIED    Local Tax Bookkeeping Edmonton: [EXACT] tax accountant
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [PHRASE] odoo implementation
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [EXACT] odoo implementation
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [PHRASE] odoo consultant
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [EXACT] odoo consultant
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [PHRASE] odoo accounting
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [EXACT] odoo accounting
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [PHRASE] odoo erp
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [EXACT] odoo erp
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [PHRASE] odoo implementation services
+2 Keywords     APPLIED    Odoo Edmonton Alberta: [EXACT] odoo implementation services
+3 Negatives    APPLIED    "h&r block" (phrase)
+3 Negatives    APPLIED    "h and r block" (phrase)
+3 Negatives    APPLIED    "hr block" (phrase)
+3 Negatives    APPLIED    "liberty tax" (phrase)
+3 Negatives    APPLIED    "turbotax" (phrase)
+3 Negatives    APPLIED    "wealthsimple tax" (phrase)
+3 Negatives    APPLIED    "simpletax" (phrase)
+3 Negatives    APPLIED    "ufile" (phrase)
+3 Negatives    APPLIED    "software" (phrase)
+3 Negatives    APPLIED    "app" (phrase)
+3 Negatives    APPLIED    "login" (phrase) (only non-phrase version existed)
+3 Negatives    APPLIED    "sign in" (phrase)
+3 Negatives    SKIPPED    "download" (phrase) — already exists
+3 Negatives    APPLIED    "free software" (phrase)
+3 Negatives    SKIPPED    "jobs" (phrase) — already exists
+3 Negatives    APPLIED    "job" (phrase) (only non-phrase version existed)
+3 Negatives    SKIPPED    "career" (phrase) — already exists
+3 Negatives    SKIPPED    "salary" (phrase) — already exists
+3 Negatives    SKIPPED    "hiring" (phrase) — already exists
+3 Negatives    SKIPPED    "course" (phrase) — already exists
+3 Negatives    SKIPPED    "certification" (phrase) — already exists
+3 Negatives    SKIPPED    "degree" (phrase) — already exists
+3 Negatives    SKIPPED    "template" (phrase) — already exists
+3 Negatives    APPLIED    "excel" (phrase)
+3 Negatives    SKIPPED    "diy" (phrase) — already exists
+3 Negatives    SKIPPED    "how to" (phrase) — already exists
+3 Negatives    SKIPPED    "reddit" (phrase) — already exists
+3 Negatives    SKIPPED    "wiki" (phrase) — already exists
+3 Negatives    APPLIED    "government of canada" (phrase)
+3 Negatives    APPLIED    "cra login" (phrase)
+3 Negatives    APPLIED    "my account" (phrase)
+4 RSAs         APPLIED    Local Accounting Edmonton ad 834841855411 (updated in place) — headline 'Phone Us Today' -> 'Free 15-Min Intro Call'; description 'Ready to talk? Call now or book a consultation on our site.' -> intro-call line; final_urls ['https://www.accountrustsvcs.com/en/', 'https://www.accountrustsvcs.com/en/accounting/', 'https://www.accountrustsvcs.com/en/contact/', 
+'https://www.accountrustsvcs.com/en/book/'] -> [https://www.accountrustsvcs.com/en/accounting/]
+4 RSAs         APPLIED    Local Tax Bookkeeping Edmonton ad 834926046935 (updated in place) — headline 'Call Our Edmonton Team' -> 'Free 15-Min Intro Call'; description 'Need tax help fast? Call AccounTrust or book a consultation online.' -> intro-call line; final_urls ['https://www.accountrustsvcs.com/en/', 'https://www.accountrustsvcs.com/en/accounting/', 
+'https://www.accountrustsvcs.com/en/contact/', 'https://www.accountrustsvcs.com/en/book/'] -> [https://www.accountrustsvcs.com/en/accounting/]
+4 RSAs         APPLIED    Odoo Edmonton Alberta ad 834789715431 (updated in place) — headline 'Call AccounTrust' -> 'Free 15-Min Intro Call'; description 'Ready to implement Odoo? Talk to AccounTrust Services in Edmonton.' -> intro-call line; final_urls ['https://www.accountrustsvcs.com/en/', 'https://www.accountrustsvcs.com/en/odoo/', 'https://www.accountrustsvcs.com/en/contact/', 
+'https://www.accountrustsvcs.com/en/book/'] -> [https://www.accountrustsvcs.com/en/odoo/]
+5 Assets       APPLIED    Callout 'Free 15-Min Intro Call'
+5 Assets       APPLIED    Callout 'Fixed Monthly Pricing'
+5 Assets       APPLIED    Callout 'Edmonton-Based Team'
+5 Assets       APPLIED    Callout 'Year-End & T2 Filing'
+5 Assets       APPLIED    Callout 'Odoo Setup by Accountants'
+5 Assets       APPLIED    Callout 'Payroll & GST Filing'
+5 Assets       APPLIED    Snippet Services: Bookkeeping, Corporate Tax (T2), Personal Tax (T1), Payroll, GST/HST Filing, Odoo ERP
+6 Calls        FAILED     Conversion action 179 'Calls from ads' (60s, primary, one, CA$60) — mutate_error=RESOURCE_NOT_FOUND: Resource was not found.
+5 Assets       APPLIED    Call asset 7806526097 -> account-level (customer call setting -> 179)
+6 Calls        APPLIED    Customer goal PHONE_CALL_LEAD/CALL_FROM_ADS biddable=true
+6 Calls        APPLIED    Search campaign goal PHONE_CALL_LEAD biddable=true
+6 Calls        FAILED     Custom goal 6460534630 += 179 — custom_conversion_goal_error=INVALID_CONVERSION_ACTION: Cannot find a conversion action with the specified id.
+7 PMax/Budget  APPLIED    PMax 24628595429 ENABLED -> PAUSED
+7 PMax/Budget  APPLIED    Search budget 16175319275 CA$28.00 -> CA$40.00/day
+Totals: {'APPLIED': 79, 'SKIPPED': 13, 'FAILED': 2}
+
+================ VERIFICATION (read-only) ================
+Campaign 24628595429 AccounTrust PMax – Canada: status=PAUSED bidding=MAXIMIZE_CONVERSIONS ceiling=CA$0.00 google=True partners=True display=True budget=CA$12.00
+Campaign 24629385744 AccounTrust Search – Canada: status=ENABLED bidding=TARGET_SPEND ceiling=CA$8.00 google=True partners=False display=False budget=CA$40.00
+Languages: ['languageConstants/1000', 'languageConstants/1002']
+Keywords Local Accounting Edmonton: 27 total; non-approved: ['accounting services=UNDER_REVIEW', 'accountant=UNDER_REVIEW', 'accountant=UNDER_REVIEW', 'accounting services=UNDER_REVIEW', 'accounting firm=UNDER_REVIEW', 'small business accountant=UNDER_REVIEW', 'accounting firm=UNDER_REVIEW', 'small business accountant=UNDER_REVIEW', 'corporate accountant=UNDER_REVIEW', 'corporate 
+accountant=UNDER_REVIEW', 'accountant near me=UNDER_REVIEW', 'year end accounting=UNDER_REVIEW', 'accountant near me=UNDER_REVIEW', 'year end accounting=UNDER_REVIEW']
+Keywords Local Tax Bookkeeping Edmonton: 35 total; non-approved: ['payroll services=UNDER_REVIEW', 'payroll services=UNDER_REVIEW', 'bookkeeping services=UNDER_REVIEW', 'bookkeeper=UNDER_REVIEW', 'bookkeeper=UNDER_REVIEW', 'tax accountant=UNDER_REVIEW', 'bookkeeping services=UNDER_REVIEW', 'tax accountant=UNDER_REVIEW', 'small business bookkeeping=UNDER_REVIEW', 'small business 
+bookkeeping=UNDER_REVIEW', 'corporate tax return=UNDER_REVIEW', 'corporate tax accountant=UNDER_REVIEW', 'corporate tax accountant=UNDER_REVIEW', 'corporate tax return=UNDER_REVIEW', 't2 corporate tax return=UNDER_REVIEW', 'gst return filing=UNDER_REVIEW', 'gst return filing=UNDER_REVIEW', 't2 corporate tax return=UNDER_REVIEW']
+Keywords Odoo Edmonton Alberta: 25 total; non-approved: ['odoo erp=UNDER_REVIEW', 'odoo consultant=UNDER_REVIEW', 'odoo implementation=UNDER_REVIEW', 'odoo erp=UNDER_REVIEW', 'odoo consultant=UNDER_REVIEW', 'odoo accounting=UNDER_REVIEW', 'odoo accounting=UNDER_REVIEW', 'odoo implementation=UNDER_REVIEW', 'odoo implementation services=UNDER_REVIEW', 'odoo implementation services=UNDER_REVIEW']
+Campaign negatives: 96; missing from plan: none
+RSA Odoo Edmonton Alberta 834789715431 ENABLED UNKNOWN/REVIEW_IN_PROGRESS urls=['https://www.accountrustsvcs.com/en/odoo/'] intro_h=True intro_d=True banned=none
+RSA Local Accounting Edmonton 834841855411 ENABLED UNKNOWN/REVIEW_IN_PROGRESS urls=['https://www.accountrustsvcs.com/en/accounting/'] intro_h=True intro_d=True banned=none
+RSA Local Tax Bookkeeping Edmonton 834926046935 ENABLED UNKNOWN/REVIEW_IN_PROGRESS urls=['https://www.accountrustsvcs.com/en/accounting/'] intro_h=True intro_d=True banned=none
+Snippet Services: ['Bookkeeping', 'Corporate Tax (T2)', 'Personal Tax (T1)', 'Payroll', 'GST/HST Filing', 'Odoo ERP']
+Callout: Free 15-Min Intro Call (ENABLED)
+Callout: Fixed Monthly Pricing (ENABLED)
+Callout: Year-End & T2 Filing (ENABLED)
+Callout: Odoo Setup by Accountants (ENABLED)
+Callout: Edmonton-Based Team (ENABLED)
+Callout: Payroll & GST Filing (ENABLED)
+Call 7806526097: USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION action= schedule=0
+Customer goal PHONE_CALL_LEAD/CALL_FROM_ADS biddable=True
+Search campaign goal PHONE_CALL_LEAD/CALL_FROM_ADS biddable=True
+Custom goal AccounTrust – Form submits only: ['7946578789', '7946578792']
+
+
+

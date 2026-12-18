@@ -1,0 +1,118 @@
+{
+  "title": "AccounTrust — Calls in 24–48h plan",
+  "generated_at_utc": "2026-12-15T22:22:00Z",
+  "customer_id": "9092212786",
+  "phone": "780-652-6097",
+  "site": "https://www.accountrustsvcs.com",
+  "keyword_planner_api": {
+    "status": "blocked_explorer_access",
+    "detail": "KeywordPlanIdeaService (ideas, historical metrics, forecast) requires Basic or Standard developer-token access. Script ready: scripts/google-ads/keyword_planner_report.py — re-run after upgrade.",
+    "report_path": "scripts/google-ads/reports/keyword_planner_calls_latest.json"
+  },
+  "budget_split_live": {
+    "search_campaign_id": 24629385744,
+    "search_daily_cad": 28,
+    "pmax_campaign_id": 24628595429,
+    "pmax_daily_cad": 12,
+    "total_daily_cad": 40,
+    "rationale": "Bias spend to high-intent local Search for phone calls; keep PMax alive at reduced spend without destroying assets."
+  },
+  "live_changes": {
+    "search_geo": {
+      "positive_geo_target_type": "PRESENCE",
+      "locations": [
+        "Alberta",
+        "Edmonton",
+        "St. Albert",
+        "Sherwood Park",
+        "Spruce Grove",
+        "Leduc"
+      ],
+      "removed": "Canada-wide + wrong/stale metro constants (Toronto/Vancouver/etc.)"
+    },
+    "paused_ad_groups": [
+      "Odoo Cities",
+      "Odoo National Canada",
+      "Odoo Provinces",
+      "Accounting Services",
+      "Accounting & Odoo – Edmonton"
+    ],
+    "enabled_ad_groups": [
+      {
+        "name": "Local Accounting Edmonton",
+        "cpc_bid_cad": 4.5,
+        "keywords_note": "phrase+exact local accountant/firm terms; removed CPA trademark terms"
+      },
+      {
+        "name": "Local Tax Bookkeeping Edmonton",
+        "cpc_bid_cad": 4.5,
+        "keywords_note": "bookkeeping, tax, payroll, GST, T2 Edmonton"
+      },
+      {
+        "name": "Odoo Edmonton Alberta",
+        "cpc_bid_cad": 5.5,
+        "keywords_note": "odoo edmonton/alberta consultant/implementation/partner only — no PEI/national dump"
+      }
+    ],
+    "assets": {
+      "call_asset": "ENABLED 7806526097",
+      "sitelinks_added": [
+        "Call / Contact Us → /en/contact/",
+        "Book a Consultation → /en/book/",
+        "Accounting Services → /en/accounting/",
+        "Odoo Implementation → /en/odoo/"
+      ]
+    },
+    "negatives_added": [
+      "remote job",
+      "work from home",
+      "how to",
+      "what is odoo",
+      "odoo tutorial",
+      "odoo free",
+      "odoo download",
+      "odoo github",
+      "accounting jokes",
+      "quiz"
+    ],
+    "not_done": [
+      "AD_CALL conversion action create failed via API (error code not in this version) — enable Calls from ads in UI if needed",
+      "No overnight ad-schedule shutoff (left 24/7 so after-hours mobile callers still reach click-to-call)",
+      "PMax assets untouched; only budget cut"
+    ]
+  },
+  "est_cpc_ranges_cad_planning_only": {
+    "disclaimer": "NOT Keyword Planner API — Explorer blocked. Planning ranges for Edmonton commercial intent.",
+    "local_accounting": { "low": 3.0, "typical": "5–9", "high": 12.0 },
+    "local_tax_bookkeeping": { "low": 2.5, "typical": "4–10", "high": 14.0 },
+    "odoo_local": { "low": 4.0, "typical": "6–14", "high": 18.0 }
+  },
+  "what_to_expect": {
+    "at_cad_28_search": "Roughly 3–7 Search clicks/day if auctions clear; 0–2 phone conversations possible — not guaranteed.",
+    "impression_share": "Partial on competitive Edmonton accountant terms; concentrated budget beats national PEI-style waste.",
+    "pmax_cad_12": "Broader discovery; fewer call-intent guarantees than Search."
+  },
+  "call_readiness_checklist": [
+    { "item": "Search call asset 7806526097 ENABLED", "status": "done" },
+    { "item": "Site header/footer/contact tel:+17806526097 click-to-call", "status": "already_on_site" },
+    { "item": "Sitelinks to Contact + Book", "status": "done" },
+    { "item": "Local Edmonton/Alberta geo PRESENCE", "status": "done" },
+    { "item": "Broad national Odoo AGs paused", "status": "done" },
+    { "item": "Junk negatives (jobs/free/diy/course…)", "status": "done_plus_extras" },
+    { "item": "Keyword Planner live volumes", "status": "blocked_upgrade_token" },
+    { "item": "AD_CALL conversion in Ads", "status": "needs_ui_or_retry" },
+    { "item": "Someone available to answer 780-652-6097 in Mountain business hours", "status": "human_ops" }
+  ],
+  "keywords_to_avoid": [
+    "jobs / salary / careers / indeed",
+    "free / download / crack / tutorial / diy / template",
+    "what is / definition / wiki",
+    "national cheap head terms without city (waste on CA$28)",
+    "Odoo Prince Edward Island / remote province vanity coverage",
+    "CPA trademark phrasing in ads (policy risk)"
+  ],
+  "suggested_budget_if_more_odoo_canada_later": {
+    "daily_search_cad": "60–100",
+    "note": "Defer until after local call push; needs Basic Keyword Planner access to size properly."
+  }
+}

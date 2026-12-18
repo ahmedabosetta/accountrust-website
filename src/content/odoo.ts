@@ -48,7 +48,7 @@ export const odooServices: OdooService[] = [
   },
   {
     id: "integrations",
-    title: { en: "Integrations", fr: "Intégrations" },
+    title: { en: "Stop typing the same data twice", fr: "Cessez de saisir les mêmes données deux fois" },
     text: {
       en: "Connect Odoo to your bank, payment, e-commerce and shipping tools so data is not typed twice.",
       fr: "Reliez Odoo à vos outils bancaires, de paiement, de commerce électronique et d’expédition pour ne pas ressaisir les données.",
@@ -67,7 +67,7 @@ export const odooServices: OdooService[] = [
 export const odooMethod: OdooService[] = [
   {
     id: "discover",
-    title: { en: "Discover", fr: "Découvrir" },
+    title: { en: "Agree the first phase", fr: "Convenir de la première phase" },
     text: {
       en: "We review your current processes, books and reports, and agree on the goals and a realistic first phase.",
       fr: "Nous examinons vos processus, vos livres et vos rapports actuels, et nous convenons des objectifs et d’une première phase réaliste.",
@@ -75,7 +75,7 @@ export const odooMethod: OdooService[] = [
   },
   {
     id: "configure",
-    title: { en: "Configure", fr: "Configurer" },
+    title: { en: "Build it around your process", fr: "Le construire autour de votre façon de travailler" },
     text: {
       en: "We build Odoo around your workflows, with Canadian tax and reporting set up from the start.",
       fr: "Nous construisons Odoo autour de vos flux de travail, avec la fiscalité et les rapports canadiens configurés dès le départ.",
@@ -83,7 +83,7 @@ export const odooMethod: OdooService[] = [
   },
   {
     id: "migrate",
-    title: { en: "Migrate", fr: "Migrer" },
+    title: { en: "Move the numbers, then check them", fr: "Transférer les chiffres, puis les vérifier" },
     text: {
       en: "We move your data, reconcile it against your existing books, and test with real transactions.",
       fr: "Nous transférons vos données, les réconcilions avec vos livres existants et testons avec de vraies transactions.",
@@ -91,7 +91,7 @@ export const odooMethod: OdooService[] = [
   },
   {
     id: "support",
-    title: { en: "Support", fr: "Soutenir" },
+    title: { en: "Train the team and stay on the books", fr: "Former l’équipe et rester sur les livres" },
     text: {
       en: "We train your team, go live, and keep the books on track with ongoing support.",
       fr: "Nous formons votre équipe, passons en production et gardons les livres à jour grâce à un soutien continu.",

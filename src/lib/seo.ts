@@ -11,6 +11,8 @@ export const pagePaths = [
   "/about",
   "/faq",
   "/contact",
+  "/book",
+  "/resources",
 ] as const;
 
 export function localizedUrl(locale: string, path: string) {
@@ -62,7 +64,7 @@ export function businessJsonLd(locale: Locale) {
         itemOffered: { "@type": "Service", name: s.name[locale] },
         price: s.price.replace(/[^0-9.]/g, ""),
         priceCurrency: "CAD",
-        url: site.bookingUrl,
+        url: localizedUrl(locale, site.bookingPath),
       })),
     },
   };

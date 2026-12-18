@@ -4,11 +4,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { taxFaqs } from "@/content/accounting";
 import { odooFaqs } from "@/content/odoo";
-import { site } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { alternates, faqJsonLd, jsonLdString } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
-import { ButtonLink, FaqList, PageHero, Section, SectionTitle } from "@/components/ui";
+import { ContactActions } from "@/components/Actions";
+import { FaqList, PageHero, Section, SectionTitle } from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -29,7 +29,6 @@ export default async function FaqPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("faq");
-  const c = await getTranslations("common");
 
   return (
     <>
@@ -39,7 +38,9 @@ export default async function FaqPage({ params }: Props) {
           __html: jsonLdString(faqJsonLd([...taxFaqs, ...odooFaqs], locale)),
         }}
       />
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")}>
+        <ContactActions location="faq_hero" />
+      </PageHero>
 
       <Section>
         <SectionTitle title={t("taxTitle")} />
@@ -60,10 +61,7 @@ export default async function FaqPage({ params }: Props) {
           <h2 className="text-3xl font-bold md:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/90">{t("ctaText")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={`tel:${site.phoneE164}`}>{c("callUs")}</ButtonLink>
-            <ButtonLink href={`mailto:${site.email}`} variant="outline">
-              {c("emailUs")}
-            </ButtonLink>
+            <ContactActions location="faq_cta" />
           </div>
         </div>
       </Section>

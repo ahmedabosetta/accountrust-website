@@ -1,22 +1,55 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pushDataLayer } from "@/lib/gtm";
 
-type Notice = "idle" | "missing" | "offline";
+type Status = "idle" | "missing" | "submitting" | "sent" | "error";
 
 export function ContactForm() {
   const t = useTranslations("contact");
-  const [notice, setNotice] = useState<Notice>("idle");
+  const locale = useLocale() === "fr" ? "fr" : "en";
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const topic = String(data.get("topic") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    // The form is visible for design review. It does not send anything yet.
-    setNotice(name && email && message ? "offline" : "missing");
+
+    if (!name || !email || !message) {
+      setStatus("missing");
+      setErrorMsg(null);
+      return;
+    }
+
+    setStatus("submitting");
+    setErrorMsg(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, topic, message, locale }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        setStatus("error");
+        setErrorMsg(json.error || t("formError"));
+        return;
+      }
+      pushDataLayer({ event: "contact_form_submit", form: "contact" });
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setErrorMsg(t("formError"));
+    }
   }
 
   return (
@@ -30,6 +63,7 @@ export function ContactForm() {
           <input
             name="name"
             type="text"
+            required
             autoComplete="name"
             className="mt-2 w-full rounded-md border border-slate/25 px-3 py-3 font-normal text-ink"
           />
@@ -39,6 +73,7 @@ export function ContactForm() {
           <input
             name="email"
             type="email"
+            required
             autoComplete="email"
             className="mt-2 w-full rounded-md border border-slate/25 px-3 py-3 font-normal text-ink"
           />
@@ -68,6 +103,7 @@ export function ContactForm() {
           {t("formMessage")}
           <textarea
             name="message"
+            required
             rows={5}
             className="mt-2 w-full rounded-md border border-slate/25 px-3 py-3 font-normal text-ink"
           />
@@ -76,14 +112,25 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 inline-flex items-center justify-center rounded-md bg-slate px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-dark"
+        disabled={status === "submitting"}
+        className="mt-6 inline-flex items-center justify-center rounded-md bg-slate px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-dark disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {t("formSubmit")}
+        {status === "submitting" ? t("formSending") : t("formSubmit")}
       </button>
 
-      {notice !== "idle" && (
-        <p role="status" className="mt-4 rounded-md bg-mist px-4 py-3 text-sm font-semibold text-slate">
-          {notice === "missing" ? t("formRequired") : t("formNotice")}
+      {status === "missing" && (
+        <p role="status" className="mt-4 rounded-md bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+          {t("formRequired")}
+        </p>
+      )}
+      {status === "sent" && (
+        <p role="status" className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
+          {t("formSuccess")}
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+          {errorMsg || t("formError")}
         </p>
       )}
     </form>

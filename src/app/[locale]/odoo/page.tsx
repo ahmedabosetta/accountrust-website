@@ -6,7 +6,9 @@ import { odooFaqs, odooMethod, odooServices, odooWhy } from "@/content/odoo";
 import { routing } from "@/i18n/routing";
 import type { Locale } from "@/content/types";
 import { alternates, faqJsonLd, jsonLdString } from "@/lib/seo";
-import { ButtonLink, Card, FaqList, PageHero, Section, SectionTitle } from "@/components/ui";
+import { ContactActions, IntroCallActions } from "@/components/Actions";
+import { OdooScreens } from "@/components/OdooScreens";
+import { Card, FaqList, PageHero, Section, SectionTitle, TrustBlock } from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -36,15 +38,18 @@ export default async function OdooPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(odooFaqs, locale)) }}
       />
       <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")}>
-        <ButtonLink href="/contact" variant="primary">
-          {t("ctaButton")}
-        </ButtonLink>
-        <ButtonLink href="#services" variant="outline">
-          {c("learnMore")}
-        </ButtonLink>
+        <IntroCallActions location="odoo_hero" />
       </PageHero>
+      <TrustBlock locale={locale} label={c("trustLabel")} />
 
-      <Section id="services">
+      <Section>
+        <SectionTitle title={t("screensTitle")} intro={t("screensIntro")} />
+        <div className="mt-10">
+          <OdooScreens />
+        </div>
+      </Section>
+
+      <Section id="services" tone="mist">
         <SectionTitle title={t("servicesTitle")} />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {odooServices.map((s) => (
@@ -89,10 +94,8 @@ export default async function OdooPage({ params }: Props) {
         <div className="rounded-2xl bg-odoo px-8 py-12 text-white md:px-12">
           <h2 className="text-3xl font-bold md:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/90">{t("ctaText")}</p>
-          <div className="mt-8">
-            <ButtonLink href="/contact" variant="primary">
-              {t("ctaButton")}
-            </ButtonLink>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ContactActions location="odoo_cta" />
           </div>
         </div>
       </Section>

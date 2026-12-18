@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-15T22:20:53.863200+00:00",
+    "customer_id": "9092212786",
+    "currency": "CAD",
+    "language": "en",
+    "network": "GOOGLE_SEARCH",
+    "objective": "maximize_qualified_calls_24_48h",
+    "seed_count": 32,
+    "row_count": 0,
+    "live_keyword_count": 73,
+    "geos": {
+      "canada": "geoTargetConstants/2124",
+      "alberta": "geoTargetConstants/20113",
+      "edmonton": "geoTargetConstants/1001808",
+      "calgary": "geoTargetConstants/1001801",
+      "st_albert": "geoTargetConstants/1001844",
+      "sherwood_park": "geoTargetConstants/1001841",
+      "spruce_grove": "geoTargetConstants/1001843",
+      "leduc": "geoTargetConstants/1001825"
+    },
+    "keyword_planner_api_blocked": true,
+    "planning_estimates": {
+      "disclaimer": "Google Ads developer token is on Explorer access; KeywordPlanIdeaService (ideas / historical metrics / forecast) is blocked until Basic or Standard access is approved. Figures below are planning ranges for Edmonton/Alberta commercial intent (accounting/tax/Odoo), not live Keyword Planner API data.",
+      "themes": {
+        "local_accounting_edmonton": {
+          "example_keywords": [
+            "accountant edmonton",
+            "accounting services edmonton",
+            "accounting firm edmonton",
+            "small business accountant edmonton"
+          ],
+          "est_avg_monthly_searches_note": "Low\u2013mid hundreds combined local variants (city-intent)",
+          "est_cpc_low_cad": 3.0,
+          "est_cpc_high_cad": 12.0,
+          "est_typical_cpc_cad": "5\u20139",
+          "competition": "MEDIUM\u2013HIGH"
+        },
+        "local_tax_bookkeeping_edmonton": {
+          "example_keywords": [
+            "bookkeeping edmonton",
+            "tax accountant edmonton",
+            "corporate tax edmonton",
+            "payroll edmonton",
+            "gst filing edmonton"
+          ],
+          "est_avg_monthly_searches_note": "Seasonal; tax terms spike Jan\u2013Apr",
+          "est_cpc_low_cad": 2.5,
+          "est_cpc_high_cad": 14.0,
+          "est_typical_cpc_cad": "4\u201310",
+          "competition": "MEDIUM\u2013HIGH"
+        },
+        "odoo_edmonton_alberta": {
+          "example_keywords": [
+            "odoo edmonton",
+            "odoo consultant edmonton",
+            "odoo implementation alberta",
+            "odoo partner edmonton"
+          ],
+          "est_avg_monthly_searches_note": "Very low volume locally; high intent when searched",
+          "est_cpc_low_cad": 4.0,
+          "est_cpc_high_cad": 18.0,
+          "est_typical_cpc_cad": "6\u201314",
+          "competition": "LOW\u2013MEDIUM volume / HIGH value"
+        }
+      },
+      "budget_scenarios_cad": {
+        "search_20_day": {
+          "daily": 20,
+          "monthly_approx": 600,
+          "est_clicks_day": "2\u20135",
+          "est_calls_day_note": "0\u20131 qualified calls typical early; not guaranteed",
+          "impression_share_note": "Limited; loses auctions to higher bids on head terms"
+        },
+        "search_28_day_recommended": {
+          "daily": 28,
+          "monthly_approx": 840,
+          "est_clicks_day": "3\u20137",
+          "est_calls_day_note": "Slightly better auction presence for local call intent",
+          "impression_share_note": "Still partial coverage of Edmonton accounting demand"
+        },
+        "search_30_plus_pmax_10": {
+          "daily_total": 40,
+          "search": 30,
+          "pmax": 10,
+          "note": "Best near-term call bias within CA$40 total"
+        },
+        "meaningful_odoo_canada_later": {
+          "daily_search_suggested": "60\u2013100",
+          "note": "National Odoo coverage needs higher budget; defer past 48h call push"
+        }
+      },
+      "api_access": {
+        "status": "explorer_blocked",
+        "fix": "python keyword_planner_report.py",
+        "upgrade": "Apply for Basic access in Google Ads API Center, then re-run"
+      }
+    }
+  },
+  "forecasts": {
+    "edmonton_max_clicks_20": {
+      "error": "This method is not allowed for use with explorer access. Please apply for basic or standard access."
+    },
+    "edmonton_max_clicks_28": {
+      "error": "This method is not allowed for use with explorer access. Please apply for basic or standard access."
+    },
+    "edmonton_max_clicks_30": {
+      "error": "This method is not allowed for use with explorer access. Please apply for basic or standard access."
+    },
+    "alberta_odoo_20": {
+      "error": "This method is not allowed for use with explorer access. Please apply for basic or standard access."
+    }
+  },
+  "keywords": []
+}

@@ -75,8 +75,8 @@ export const accountingServices: AccountingService[] = [
     price: "$49.99",
     unit: { en: "1 hour", fr: "1 heure" },
     description: {
-      en: "Yearly personal tax returns, prepared with the documents we list below.",
-      fr: "Déclarations de revenus personnelles annuelles, préparées à partir des documents indiqués ci-dessous.",
+      en: "Yearly personal tax returns. Bring your T slips and receipts, and we prepare the return.",
+      fr: "Déclarations de revenus personnelles annuelles. Apportez vos feuillets T et vos reçus, et nous préparons la déclaration.",
     },
     items: {
       en: ["Yearly tax returns"],

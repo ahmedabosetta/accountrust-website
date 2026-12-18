@@ -7,27 +7,28 @@ import type { Localized, Locale } from "@/content/types";
 import { asset, site } from "@/content/site";
 import { routing } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";
-import { ButtonLink, Eyebrow, PageHero, Section } from "@/components/ui";
+import { ContactActions } from "@/components/Actions";
+import { Eyebrow, PageHero, Section } from "@/components/ui";
 
 // Values taken from the existing site copy ("customized service",
 // "long-term relationship", "trustworthy advice").
 const values: { title: Localized<string>; text: Localized<string> }[] = [
   {
-    title: { en: "Customized service", fr: "Service sur mesure" },
+    title: { en: "The work fits your file", fr: "Le travail suit votre dossier" },
     text: {
       en: "Every client’s accounting needs are unique and diverse, so we tailor our service to each one.",
       fr: "Les besoins comptables de chaque client sont uniques et variés. Nous adaptons donc notre service à chacun.",
     },
   },
   {
-    title: { en: "Long-term relationships", fr: "Relations à long terme" },
+    title: { en: "Call when the question comes up", fr: "Appelez quand la question se pose" },
     text: {
       en: "We build lasting relationships with our clients and encourage them to call whenever a challenge comes up during the year.",
       fr: "Nous bâtissons des relations durables avec nos clients et les encourageons à appeler dès qu’un défi se présente au cours de l’année.",
     },
   },
   {
-    title: { en: "Trustworthy advice", fr: "Des conseils dignes de confiance" },
+    title: { en: "Advice you can use on the file", fr: "Un avis que vous pouvez appliquer au dossier" },
     text: {
       en: "We give our clients and friends advice and service they can rely on.",
       fr: "Nous offrons à nos clients et à nos proches des conseils et un service sur lesquels ils peuvent compter.",
@@ -54,11 +55,12 @@ export default async function AboutPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("about");
-  const c = await getTranslations("common");
 
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")}>
+        <ContactActions location="about_hero" />
+      </PageHero>
 
       <Section>
         <div className="grid items-center gap-10 md:grid-cols-2">
@@ -93,12 +95,7 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="text-3xl font-bold md:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/90">{t("ctaText")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={site.bookingUrl} external>
-              {c("bookOnline")}
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
-              {c("callUs")}
-            </ButtonLink>
+            <ContactActions location="about_cta" />
           </div>
         </div>
       </Section>

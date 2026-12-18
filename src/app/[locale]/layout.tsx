@@ -3,7 +3,13 @@ import { Raleway } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { StickyBar, WhatsAppFloat } from "@/components/Actions";
+import { ContactClickTracker } from "@/components/ContactClickTracker";
 import { Footer } from "@/components/Footer";
+import {
+  GoogleTagManager,
+  GoogleTagManagerNoscript,
+} from "@/components/GoogleTagManager";
 import { Header } from "@/components/Header";
 import { routing } from "@/i18n/routing";
 import { asset } from "@/content/site";
@@ -41,7 +47,11 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={`${raleway.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <head>
+        <GoogleTagManager />
+      </head>
+      <body className="flex min-h-full flex-col pb-24 xl:pb-0">
+        <GoogleTagManagerNoscript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -52,6 +62,9 @@ export default async function LocaleLayout({
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <StickyBar />
+          <WhatsAppFloat />
+          <ContactClickTracker />
         </NextIntlClientProvider>
       </body>
     </html>

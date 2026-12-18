@@ -5,10 +5,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { accountingServices, taxFaqs } from "@/content/accounting";
 import { industries, odooFaqs, odooMethod, odooWhy } from "@/content/odoo";
-import { asset, site } from "@/content/site";
+import { asset, stockPhotos } from "@/content/site";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { FaqList, Card, ButtonLink, Eyebrow, Section, SectionTitle } from "@/components/ui";
+import { ContactActions } from "@/components/Actions";
+import { OdooScreens } from "@/components/OdooScreens";
+import { StockPhoto } from "@/components/StockPhoto";
+import { FaqList, Card, ButtonLink, Eyebrow, Section, SectionTitle, TrustBlock } from "@/components/ui";
 import type { Locale } from "@/content/types";
 import { alternates } from "@/lib/seo";
 
@@ -48,23 +51,23 @@ export default async function HomePage({ params }: Props) {
           sizes="100vw"
           className="-z-10 object-cover opacity-25"
         />
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[1.25fr_1fr] md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[1.25fr_1fr] md:gap-10 md:py-24">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-silver">
               {t("eyebrow")}
             </p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
+            <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               {t("title")}
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-white/90">{t("intro")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={site.bookingUrl} external>
-                {t("ctaBook")}
-              </ButtonLink>
-              <ButtonLink href="/odoo" variant="outline">
-                {t("seeOdoo")}
-              </ButtonLink>
+              <ContactActions location="home_hero" />
             </div>
+            <p className="mt-4 text-sm">
+              <Link href="/odoo" className="font-bold text-white underline">
+                {t("seeOdoo")}
+              </Link>
+            </p>
             <p className="mt-8 text-sm text-white/80">{t("heroNote")}</p>
           </div>
           <div className="self-end rounded-xl bg-white/10 p-6 backdrop-blur">
@@ -90,6 +93,7 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
       </section>
+      <TrustBlock locale={locale} label={c("trustLabel")} />
 
       {/* Two pillars */}
       <Section>
@@ -109,6 +113,13 @@ export default async function HomePage({ params }: Props) {
               </Link>
             </div>
           </Card>
+        </div>
+      </Section>
+
+      <Section tone="mist">
+        <SectionTitle title={t("dashboardTitle")} intro={t("dashboardIntro")} />
+        <div className="mt-10">
+          <OdooScreens />
         </div>
       </Section>
 
@@ -163,20 +174,12 @@ export default async function HomePage({ params }: Props) {
               {t("aboutIntro")}
             </p>
             <div className="mt-6">
-              <ButtonLink href="/about" variant="outline">
+              <ButtonLink href="/about" variant="outlineDark">
                 {c("learnMore")}
               </ButtonLink>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-            <Image
-              src={asset("/images/about.jpg")}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <StockPhoto photo={stockPhotos.meeting} />
         </div>
       </Section>
 
@@ -199,12 +202,7 @@ export default async function HomePage({ params }: Props) {
           <h2 className="text-3xl font-bold md:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/90">{t("ctaText")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={site.bookingUrl} external>
-              {t("ctaBook")}
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
-              {t("ctaContact")}
-            </ButtonLink>
+            <ContactActions location="home_cta" />
           </div>
           <p className="mt-6 text-sm text-white/80">
             <Link href="/odoo" className="underline">
