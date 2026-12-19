@@ -1,4 +1,7 @@
-"""Add campaign-level phrase negatives from Dec 18 search terms. Dry run unless --apply."""
+"""Add campaign-level phrase negatives to the Search campaign. Dry run unless --apply.
+
+Usage: python add_negatives.py "term one" "term two" --apply
+"""
 from __future__ import annotations
 
 import sys
@@ -8,22 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib import get_client  # noqa: E402
 
 CAMPAIGN_ID = "24629385744"
-NEGATIVES = [
-    "netfile",
-    "gst online filing",
-    "file gst",
-    "gst filing online",
-    "t2 form",
-    "cra schedule",
-    "schedule 100",
-    "schedule 125",
-    "krp",
-    "dario sangrigoli",
-    "pabla",
-    "success accountant",
-    "coop",
-    "co op",
-]
+NEGATIVES = [a.strip().lower() for a in sys.argv[1:] if not a.startswith("--") and a.strip()]
+if not NEGATIVES:
+    sys.exit("Pass at least one negative term.")
 
 apply = "--apply" in sys.argv
 client, creds = get_client()
