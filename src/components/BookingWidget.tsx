@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Calendar, CheckCircle2, Clock, Loader2 } from "lucide-react";
 import { bookingServices } from "@/content/booking";
@@ -47,6 +47,23 @@ function formatSlotLabel(slot: string, locale: Locale): string {
   return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
+/** Record that a visitor picked a time: dataLayer event plus a line in the API log. */
+function trackSlotPicked(serviceSlug: string) {
+  pushDataLayer({ event: "booking_slot_selected", service: serviceSlug });
+  fetch("/api/booking-events", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      serviceSlug,
+      page: window.location.pathname,
+      fromAd:
+        /[?&](gclid|gbraid|wbraid)=/.test(window.location.search) ||
+        document.cookie.includes("_gcl_aw="),
+    }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 type BookingConfirmation = {
   refCode: string;
   serviceName: string;
@@ -82,6 +99,8 @@ export function BookingWidget({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
+
+  const slotTracked = useRef(false);
 
   const today = useMemo(() => getTodayDateString(), []);
   const selectedService = useMemo(
@@ -319,6 +338,10 @@ export function BookingWidget({
                     onClick={() => {
                       setSelectedSlot(slot);
                       setError(null);
+                      if (!slotTracked.current) {
+                        slotTracked.current = true;
+                        trackSlotPicked(serviceSlug);
+                      }
                     }}
                     className={`min-h-11 rounded-md border px-3 py-2 text-sm font-bold transition ${
                       active

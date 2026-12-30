@@ -160,6 +160,7 @@
     "formSending": "Envoi en cours…",
     "formSuccess": "Merci! Votre message a été envoyé. Nous vous répondrons sous peu.",
     "formError": "Impossible d’envoyer votre message pour le moment. Veuillez réessayer ou appeler le 780-652-6097.",
+    "formVerify": "Votre message n’a pas été envoyé. Veuillez effectuer la vérification de sécurité au-dessus du bouton d’envoi et réessayer, ou appeler le 780-652-6097.",
     "formRequired": "Veuillez indiquer votre nom, votre courriel et votre message."
   },
   "footer": {

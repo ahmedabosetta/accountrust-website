@@ -6,6 +6,9 @@ import type { Locale } from "@/content/types";
 export const pagePaths = [
   "",
   "/odoo",
+  "/odoo/accounting",
+  "/odoo/development",
+  "/odoo/implementation",
   "/accounting",
   "/industries",
   "/about",

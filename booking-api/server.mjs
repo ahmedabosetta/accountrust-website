@@ -220,6 +220,57 @@ setInterval(() => {
   }
 }, 10 * 60 * 1000).unref();
 
+// A single long token with case flipping mid-word, e.g. "UOJuZXYYBaBNUJEjUSDwDGeN".
+function looksRandom(text) {
+  const t = String(text || "").trim();
+  if (t.length < 10 || /\s/.test(t) || !/^[A-Za-z]+$/.test(t)) return false;
+  const flips = (t.match(/[a-z][A-Z]|[A-Z]{2}[a-z]/g) || []).length;
+  return flips >= 3;
+}
+
+const BLOCKED_EMAIL_DOMAINS = new Set([
+  "jmailservice.com",
+  "mailinator.com",
+  "guerrillamail.com",
+  "tempmail.com",
+]);
+
+function contactSpamReason(body, name, email, message) {
+  if (String(body.website || "").trim()) return "honeypot";
+  const elapsed = Number(body.elapsedMs);
+  if (!Number.isFinite(elapsed)) return "no form timing";
+  if (elapsed < 3000) return "submitted too fast";
+  if (looksRandom(name) && looksRandom(message)) return "random text";
+  const domain = String(email || "").split("@")[1]?.toLowerCase() || "";
+  if (BLOCKED_EMAIL_DOMAINS.has(domain)) return `blocked domain (${domain})`;
+  return "";
+}
+
+async function verifyTurnstile(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true; // Not configured yet
+  if (!token) return false;
+  try {
+    const resp = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          secret,
+          response: String(token),
+          remoteip: ip,
+        }),
+      }
+    );
+    const data = await resp.json();
+    return Boolean(data.success);
+  } catch (err) {
+    console.error("[turnstile] Verification error:", err);
+    return true; // Fail open on network outage so real leads aren't lost
+  }
+}
+
 function getClientIp(req) {
   const xff = req.headers["x-forwarded-for"];
   if (typeof xff === "string" && xff.trim()) {
@@ -474,10 +525,27 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, { ok: true, refCode, booking });
     }
 
+    // Public: POST /api/booking-events (a visitor picked a time; logged, not stored)
+    if (method === "POST" && pathname === "/api/booking-events") {
+      if (!checkRateLimit(`event:${getClientIp(req)}`, 30, 15 * 60 * 1000)) {
+        return sendJson(res, 429, { error: "Too many requests." });
+      }
+      const body = await readJsonBody(req);
+      const service = SERVICES.find((s) => s.slug === body.serviceSlug);
+      if (!service) {
+        return sendJson(res, 400, { error: "Invalid service selected." });
+      }
+      const page = String(body.page || "").replace(/[^\w/-]/g, "").slice(0, 120);
+      console.log(
+        `[booking] Time picked: service=${service.slug} page=${page} ad=${body.fromAd === true ? "yes" : "no"}`
+      );
+      return sendJson(res, 200, { ok: true });
+    }
+
     // Public: POST /api/contact
     if (method === "POST" && pathname === "/api/contact") {
       const ip = getClientIp(req);
-      if (!checkRateLimit(`contact:${ip}`, 10, 15 * 60 * 1000)) {
+      if (!checkRateLimit(`contact:${ip}`, 3, 15 * 60 * 1000)) {
         return sendJson(res, 429, {
           error: "Too many messages sent. Please try again later.",
         });
@@ -499,6 +567,34 @@ const server = http.createServer(async (req, res) => {
       }
       if (!message || message.length < 3) {
         return sendJson(res, 400, { error: "Please enter your message." });
+      }
+
+      const spamReason = contactSpamReason(body, name, email, message);
+      if (spamReason) {
+        console.warn(`[contact] Dropped spam from ${ip}: ${spamReason}`);
+        return sendJson(res, 200, { ok: true });
+      }
+
+      const turnstileOk = await verifyTurnstile(body.turnstileToken, ip);
+      if (!turnstileOk) {
+        console.warn(`[contact] Rejected message from ${ip}: turnstile failed`);
+        return sendJson(res, 403, {
+          code: "turnstile",
+          error: "The security check did not complete. Please try again or call 780-652-6097.",
+        });
+      }
+
+      const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const dup = db
+        .prepare(
+          `SELECT id FROM contact_messages
+           WHERE created_at >= ? AND (lower(email) = lower(?) OR message = ?)
+           LIMIT 1`
+        )
+        .get(cutoff, email, message);
+      if (dup) {
+        console.warn(`[contact] Dropped duplicate from ${ip} (${email})`);
+        return sendJson(res, 200, { ok: true });
       }
 
       const createdAt = new Date().toISOString();
@@ -666,6 +762,26 @@ const server = http.createServer(async (req, res) => {
         const info = db.prepare("DELETE FROM bookings WHERE id = ?").run(id);
         if (info.changes === 0) {
           return sendJson(res, 404, { error: "Booking not found" });
+        }
+        return sendJson(res, 200, { ok: true });
+      }
+
+      // GET /api/admin/messages
+      if (method === "GET" && pathname === "/api/admin/messages") {
+        const messages = db
+          .prepare("SELECT * FROM contact_messages ORDER BY id DESC")
+          .all();
+        return sendJson(res, 200, { messages });
+      }
+
+      // DELETE /api/admin/messages/:id
+      const messageMatch = pathname.match(/^\/api\/admin\/messages\/(\d+)$/);
+      if (messageMatch && method === "DELETE") {
+        const info = db
+          .prepare("DELETE FROM contact_messages WHERE id = ?")
+          .run(Number(messageMatch[1]));
+        if (info.changes === 0) {
+          return sendJson(res, 404, { error: "Message not found" });
         }
         return sendJson(res, 200, { ok: true });
       }

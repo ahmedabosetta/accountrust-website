@@ -1,8 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { pushDataLayer } from "@/lib/gtm";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        el: HTMLElement,
+        opts: {
+          sitekey: string;
+          theme?: "light" | "dark" | "auto";
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+        }
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
 
 type Status = "idle" | "missing" | "submitting" | "sent" | "error";
 
@@ -11,6 +32,62 @@ export function ContactForm() {
   const locale = useLocale() === "fr" ? "fr" : "en";
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const startedAt = useRef(Date.now());
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return;
+    let cancelled = false;
+
+    const mount = () => {
+      if (cancelled || !turnstileRef.current || !window.turnstile || widgetIdRef.current) return;
+      widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: "light",
+        callback: (token) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => setTurnstileToken(""),
+      });
+    };
+
+    if (window.turnstile) {
+      mount();
+    } else {
+      let s = document.querySelector<HTMLScriptElement>(
+        'script[src*="challenges.cloudflare.com/turnstile"]'
+      );
+      if (!s) {
+        s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      s.addEventListener("load", mount);
+    }
+
+    return () => {
+      cancelled = true;
+      if (widgetIdRef.current && window.turnstile) {
+        try {
+          window.turnstile.remove(widgetIdRef.current);
+        } catch {
+          // ignore
+        }
+        widgetIdRef.current = null;
+      }
+    };
+  }, []);
+
+  // A token works once, so every attempt that reached the server needs a new one.
+  function resetTurnstile() {
+    setTurnstileToken("");
+    if (widgetIdRef.current && window.turnstile) {
+      window.turnstile.reset(widgetIdRef.current);
+    }
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,6 +105,13 @@ export function ContactForm() {
       return;
     }
 
+    const token = turnstileToken || String(data.get("cf-turnstile-response") ?? "");
+    if (TURNSTILE_SITE_KEY && !token) {
+      setStatus("error");
+      setErrorMsg(t("formVerify"));
+      return;
+    }
+
     setStatus("submitting");
     setErrorMsg(null);
 
@@ -35,20 +119,33 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, topic, message, locale }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          topic,
+          message,
+          locale,
+          website: String(data.get("website") ?? ""),
+          elapsedMs: Date.now() - startedAt.current,
+          turnstileToken: token,
+        }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
         setStatus("error");
-        setErrorMsg(json.error || t("formError"));
+        setErrorMsg(json.code === "turnstile" ? t("formVerify") : json.error || t("formError"));
+        resetTurnstile();
         return;
       }
       pushDataLayer({ event: "contact_form_submit", form: "contact" });
       setStatus("sent");
       form.reset();
+      resetTurnstile();
     } catch {
       setStatus("error");
       setErrorMsg(t("formError"));
+      resetTurnstile();
     }
   }
 
@@ -109,6 +206,18 @@ export function ContactForm() {
           />
         </label>
       </div>
+
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <input
+        name="website"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px opacity-0"
+      />
+
+      {TURNSTILE_SITE_KEY ? <div ref={turnstileRef} className="mt-5" /> : null}
 
       <button
         type="submit"

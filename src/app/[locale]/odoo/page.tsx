@@ -3,7 +3,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { odooFaqs, odooMethod, odooServices, odooWhy } from "@/content/odoo";
+import { odooTopics } from "@/content/odooTopics";
 import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/content/types";
 import { alternates, faqJsonLd, jsonLdString } from "@/lib/seo";
 import { ContactActions, IntroCallActions } from "@/components/Actions";
@@ -38,7 +40,7 @@ export default async function OdooPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(odooFaqs, locale)) }}
       />
       <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")}>
-        <IntroCallActions location="odoo_hero" />
+        <IntroCallActions location="odoo_hero" callFirst />
       </PageHero>
       <TrustBlock locale={locale} label={c("trustLabel")} />
 
@@ -56,6 +58,18 @@ export default async function OdooPage({ params }: Props) {
             <Card key={s.id} title={s.title[locale]} text={s.text[locale]} accent="odoo" />
           ))}
         </div>
+        <ul className="mt-10 flex flex-wrap gap-3">
+          {odooTopics.map((o) => (
+            <li key={o.slug}>
+              <Link
+                href={`/odoo/${o.slug}`}
+                className="inline-flex min-h-12 items-center rounded-md border-2 border-slate px-5 py-3 text-sm font-bold text-slate hover:bg-slate hover:text-white"
+              >
+                {o.navLabel[locale]}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section tone="mist">

@@ -36,9 +36,31 @@ export async function ContactActions({
   );
 }
 
-/** Hero CTAs that lead with the free intro call. */
-export async function IntroCallActions({ location }: { location: string }) {
+/** Hero CTAs. Lead with the free intro call, or with phone and WhatsApp when `callFirst`. */
+export async function IntroCallActions({
+  location,
+  callFirst = false,
+}: {
+  location: string;
+  callFirst?: boolean;
+}) {
   const t = await getTranslations("common");
+
+  if (callFirst) {
+    return (
+      <>
+        <ButtonLink href={`tel:${site.phoneE164}`} variant="primary" track={location}>
+          {t("callNumber", { phone: site.phone })}
+        </ButtonLink>
+        <ButtonLink href={whatsappHref(t("whatsappMessage"))} variant="whatsapp" track={location}>
+          {t("whatsapp")}
+        </ButtonLink>
+        <ButtonLink href={`/book/${INTRO_CALL_SLUG}`} variant="outline">
+          {t("bookFreeCall")}
+        </ButtonLink>
+      </>
+    );
+  }
 
   return (
     <>

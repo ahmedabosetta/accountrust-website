@@ -48,10 +48,10 @@ export const odooServices: OdooService[] = [
   },
   {
     id: "integrations",
-    title: { en: "Stop typing the same data twice", fr: "Cessez de saisir les mêmes données deux fois" },
+    title: { en: "Custom development and integrations", fr: "Développement sur mesure et intégrations" },
     text: {
-      en: "Connect Odoo to your bank, payment, e-commerce and shipping tools so data is not typed twice.",
-      fr: "Reliez Odoo à vos outils bancaires, de paiement, de commerce électronique et d’expédition pour ne pas ressaisir les données.",
+      en: "Our in-house developers build custom modules, handle version upgrades, and connect Odoo to your bank, payment, e-commerce and shipping tools so data is not typed twice.",
+      fr: "Nos développeurs internes créent des modules sur mesure, gèrent les mises à niveau de version et relient Odoo à vos outils bancaires, de paiement, de commerce électronique et d’expédition pour ne pas ressaisir les données.",
     },
   },
   {

@@ -160,6 +160,7 @@
     "formSending": "Sending…",
     "formSuccess": "Thank you! Your message has been sent. We will reply shortly.",
     "formError": "Unable to send your message right now. Please try again or call 780-652-6097.",
+    "formVerify": "Your message was not sent. Please complete the security check above the Send button and try again, or call 780-652-6097.",
     "formRequired": "Please fill in your name, email and message."
   },
   "footer": {
