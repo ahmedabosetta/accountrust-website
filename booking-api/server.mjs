@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { didwwConfigured, getCalls } from "./didww.mjs";
 import { sendBookingEmails, sendContactEmail } from "./mailer.mjs";
 
 const PORT = Number(process.env.PORT || 4000);
@@ -784,6 +785,19 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 404, { error: "Message not found" });
         }
         return sendJson(res, 200, { ok: true });
+      }
+
+      // GET /api/admin/calls
+      if (method === "GET" && pathname === "/api/admin/calls") {
+        if (!didwwConfigured()) {
+          return sendJson(res, 503, { error: "Call log is not set up on the server." });
+        }
+        try {
+          return sendJson(res, 200, await getCalls());
+        } catch (err) {
+          console.error("[didww] Failed to load calls:", err.message);
+          return sendJson(res, 502, { error: "Could not load calls from DIDWW. Try again in a minute." });
+        }
       }
 
       // GET /api/admin/availability

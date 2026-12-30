@@ -1,7 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Calendar, Clock, LogOut, Mail, Trash2, Plus, Save, RefreshCw } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  LogOut,
+  Mail,
+  Phone,
+  PhoneIncoming,
+  PhoneOutgoing,
+  Trash2,
+  Plus,
+  Save,
+  RefreshCw,
+} from "lucide-react";
 
 type Booking = {
   id: number;
@@ -30,6 +42,46 @@ type ContactMessage = {
   locale: string;
   created_at: string;
 };
+
+type PhoneCall = {
+  id: string;
+  direction: "incoming" | "outgoing";
+  start: string;
+  startLocal: string;
+  number: string;
+  country: string;
+  result: "answered" | "missed" | "fault" | "no_answer";
+  seconds: number;
+};
+
+const CALL_PERIODS = [
+  { days: 7, label: "7 days" },
+  { days: 30, label: "30 days" },
+  { days: 0, label: "All" },
+];
+
+const CALL_DIRECTIONS = [
+  { value: "all", label: "All calls" },
+  { value: "incoming", label: "Incoming" },
+  { value: "outgoing", label: "Outgoing" },
+] as const;
+
+type CallDirection = (typeof CALL_DIRECTIONS)[number]["value"];
+
+const CALL_RESULTS = {
+  answered: { label: "Answered", className: "bg-emerald-100 text-emerald-900" },
+  missed: { label: "Missed", className: "bg-amber-100 text-amber-900" },
+  fault: { label: "Line fault", className: "bg-red-100 text-red-800" },
+  no_answer: { label: "No answer", className: "bg-neutral-200 text-neutral-800" },
+};
+
+function callDetail(call: PhoneCall): string {
+  const who = call.direction === "incoming" ? "They called you" : "You called them";
+  if (call.result === "answered") return `${who}, talked for ${call.seconds} seconds`;
+  if (call.result === "missed") return `${who}, hung up after ${call.seconds} seconds`;
+  if (call.result === "no_answer") return `${who}, not answered after ${call.seconds} seconds`;
+  return `${who}, but the phone system rejected the call`;
+}
 
 type AvailabilityRule = {
   day_of_week: number;
@@ -61,6 +113,167 @@ const STATUS_BADGE: Record<Booking["status"], string> = {
   cancelled: "bg-red-100 text-red-900",
 };
 
+function CallsPanel({
+  calls,
+  fetchedAt,
+  error,
+  loading,
+  days,
+  onDaysChange,
+  onRefresh,
+}: {
+  calls: PhoneCall[] | null;
+  fetchedAt: string;
+  error: string | null;
+  loading: boolean;
+  days: number;
+  onDaysChange: (days: number) => void;
+  onRefresh: () => void;
+}) {
+  const [direction, setDirection] = useState<CallDirection>("all");
+  const since = days && fetchedAt ? Date.parse(fetchedAt) - days * 24 * 60 * 60 * 1000 : 0;
+  const inPeriod = (calls || []).filter((c) => Date.parse(c.start) >= since);
+  const shown = inPeriod.filter((c) => direction === "all" || c.direction === direction);
+  const count = (dir: PhoneCall["direction"], result: PhoneCall["result"]) =>
+    inPeriod.filter((c) => c.direction === dir && c.result === result).length;
+
+  return (
+    <section className="mt-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {CALL_DIRECTIONS.map((d) => (
+            <button
+              key={d.value}
+              type="button"
+              onClick={() => setDirection(d.value)}
+              className={`rounded-md px-3 py-1.5 text-xs font-bold ${
+                direction === d.value ? "bg-slate text-white" : "bg-white text-slate border border-slate/15"
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+          <span aria-hidden className="mx-1 h-5 w-px bg-slate/20" />
+          {CALL_PERIODS.map((p) => (
+            <button
+              key={p.days}
+              type="button"
+              onClick={() => onDaysChange(p.days)}
+              className={`rounded-md px-3 py-1.5 text-xs font-bold ${
+                days === p.days ? "bg-slate text-white" : "bg-white text-slate border border-slate/15"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={loading}
+          className="inline-flex items-center gap-1.5 rounded-md border border-slate/20 bg-white px-3 py-1.5 text-xs font-bold text-slate hover:bg-mist disabled:opacity-60"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+          Refresh
+        </button>
+      </div>
+
+      <p className="mt-3 text-xs text-neutral-600">
+        Calls to and from 780-652-6097, from DIDWW, newest first, in Edmonton time. DIDWW keeps about three
+        months and does not say whether a caller came from an ad.
+      </p>
+
+      {error ? (
+        <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          {error}
+        </p>
+      ) : null}
+
+      {calls ? (
+        <>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-sky-200 bg-sky-50 px-5 py-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-sky-900">
+                <PhoneIncoming className="h-4 w-4" aria-hidden />
+                Incoming: people calling you
+              </p>
+              <p className="mt-1 text-sm text-ink">
+                {count("incoming", "answered")} answered · {count("incoming", "missed")} missed ·{" "}
+                {count("incoming", "fault")} line faults
+              </p>
+            </div>
+            <div className="rounded-xl border border-violet-200 bg-violet-50 px-5 py-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-violet-900">
+                <PhoneOutgoing className="h-4 w-4" aria-hidden />
+                Outgoing: you calling people
+              </p>
+              <p className="mt-1 text-sm text-ink">
+                {count("outgoing", "answered")} answered · {count("outgoing", "no_answer")} not answered
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 grid gap-3">
+            {shown.length === 0 ? (
+              <p className="rounded-xl border border-slate/15 bg-white p-8 text-center text-sm text-neutral-600">
+                No calls in this period.
+              </p>
+            ) : (
+              shown.map((c) => (
+                <article
+                  key={c.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate/15 bg-white p-5 shadow-sm"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 font-semibold text-ink">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold ${
+                          c.direction === "incoming"
+                            ? "bg-sky-100 text-sky-900"
+                            : "bg-violet-100 text-violet-900"
+                        }`}
+                      >
+                        {c.direction === "incoming" ? (
+                          <PhoneIncoming className="h-3.5 w-3.5" aria-hidden />
+                        ) : (
+                          <PhoneOutgoing className="h-3.5 w-3.5" aria-hidden />
+                        )}
+                        {c.direction === "incoming" ? "Incoming" : "Outgoing"}
+                      </span>
+                      {c.number.startsWith("+") ? (
+                        <a href={`tel:${c.number}`} className="hover:underline">
+                          {c.number}
+                        </a>
+                      ) : (
+                        c.number
+                      )}
+                    </div>
+                    <div className="mt-1 text-xs text-neutral-600">
+                      {c.country ? `${c.country} · ` : ""}
+                      {callDetail(c)}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-neutral-500">{c.startLocal}</span>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${CALL_RESULTS[c.result].className}`}
+                    >
+                      {CALL_RESULTS[c.result].label}
+                    </span>
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+        </>
+      ) : loading ? (
+        <p className="mt-4 rounded-xl border border-slate/15 bg-white p-8 text-center text-sm text-neutral-600">
+          Loading calls from DIDWW. This takes a few seconds.
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
 export default function AdminPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [username, setUsername] = useState<string | null>(null);
@@ -72,10 +285,15 @@ export default function AdminPage() {
   const [loggingIn, setLoggingIn] = useState(false);
 
   // Dashboard state
-  const [tab, setTab] = useState<"bookings" | "messages" | "availability">("bookings");
+  const [tab, setTab] = useState<"bookings" | "messages" | "calls" | "availability">("bookings");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [loadingMessages, setLoadingMessages] = useState(false);
+  const [calls, setCalls] = useState<PhoneCall[] | null>(null);
+  const [callsFetchedAt, setCallsFetchedAt] = useState("");
+  const [callsError, setCallsError] = useState<string | null>(null);
+  const [loadingCalls, setLoadingCalls] = useState(false);
+  const [callDays, setCallDays] = useState(30);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [loadingBookings, setLoadingBookings] = useState(false);
 
@@ -110,6 +328,26 @@ export default function AdminPage() {
       }
     } finally {
       setLoadingMessages(false);
+    }
+  }, []);
+
+  // Loaded when the tab is opened, because DIDWW needs a few seconds to prepare the log.
+  const loadCalls = useCallback(async () => {
+    setLoadingCalls(true);
+    setCallsError(null);
+    try {
+      const res = await fetch("/api/admin/calls");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setCallsError(data.error || "Could not load calls.");
+        return;
+      }
+      setCalls(data.calls || []);
+      setCallsFetchedAt(data.fetchedAt || "");
+    } catch {
+      setCallsError("Unable to reach server.");
+    } finally {
+      setLoadingCalls(false);
     }
   }, []);
 
@@ -169,6 +407,7 @@ export default function AdminPage() {
     await fetch("/api/admin/logout", { method: "POST" });
     setUsername(null);
     setBookings([]);
+    setCalls(null);
   }
 
   async function handleStatusChange(id: number, status: Booking["status"]) {
@@ -337,7 +576,7 @@ export default function AdminPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8">
         {/* Tabs */}
-        <div className="flex gap-2 border-b border-slate/15 pb-4">
+        <div className="flex flex-wrap gap-2 border-b border-slate/15 pb-4">
           <button
             type="button"
             onClick={() => setTab("bookings")}
@@ -361,6 +600,21 @@ export default function AdminPage() {
           >
             <Mail className="h-4 w-4" />
             Contact Messages ({messages.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTab("calls");
+              if (!calls && !loadingCalls) loadCalls();
+            }}
+            className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-bold ${
+              tab === "calls"
+                ? "bg-slate text-white"
+                : "bg-white text-slate hover:bg-white/80"
+            }`}
+          >
+            <Phone className="h-4 w-4" />
+            Calls
           </button>
           <button
             type="button"
@@ -477,6 +731,16 @@ export default function AdminPage() {
               )}
             </div>
           </section>
+        ) : tab === "calls" ? (
+          <CallsPanel
+            calls={calls}
+            fetchedAt={callsFetchedAt}
+            error={callsError}
+            loading={loadingCalls}
+            days={callDays}
+            onDaysChange={setCallDays}
+            onRefresh={loadCalls}
+          />
         ) : tab === "messages" ? (
           <section className="mt-6">
             <div className="flex items-center justify-between gap-3">
